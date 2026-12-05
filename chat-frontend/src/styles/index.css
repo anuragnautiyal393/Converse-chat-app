@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-surface-subtle text-ink font-sans dark:bg-surface-dark dark:text-ink-inverted;
+  }
+
+  /* Visible focus rings everywhere, no outline removal without replacement */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface dark:ring-offset-surface-dark;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.ink.faint') transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: theme('colors.ink.faint' / 40%);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5
+      text-sm font-semibold text-white shadow-sm transition-colors
+      hover:bg-brand-700 active:bg-brand-800
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-faint/30 bg-transparent px-4 py-2.5
+      text-sm font-semibold text-ink transition-colors
+      hover:bg-surface-muted dark:text-ink-inverted dark:hover:bg-surface-dark-muted
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-ink-faint/30 bg-surface px-3.5 py-2.5 text-sm text-ink
+      placeholder:text-ink-faint transition-colors
+      focus:border-brand-500
+      dark:border-white/10 dark:bg-surface-dark-muted dark:text-ink-inverted;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-ink-faint/10 bg-surface shadow-panel dark:border-white/5 dark:bg-surface-dark-subtle;
+  }
+
+  /* Reduced motion respected globally */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
